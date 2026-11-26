@@ -1,0 +1,9 @@
+[Unit]
+Description=ALC897 dual-output codec setup (dos jacks independientes)
+After=sound.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/alc897-dual-setup.sh
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
