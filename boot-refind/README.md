@@ -24,13 +24,22 @@ verboso del kernel.
 Fix (una línea en `/boot/efi/EFI/refind/refind.conf`):
 
 ```
-dont_scan_files systemd-bootx64.efi,BOOTX64.EFI,vmlinuz.efi,vmlinuz,initrd.img
+dont_scan_files systemd-bootx64.efi,BOOTX64.EFI,vmlinuz.efi,vmlinuz,vmlinuz.old,initrd.img,initrd.img.old
 ```
 
-- Oculta la copia del ESP (`vmlinuz.efi`) y el symlink `vmlinuz` de /boot; queda una
+- Oculta la copia del ESP (`vmlinuz.efi`, presente en `EFI/Pop_OS-<uuid>` y
+  `EFI/Recovery-*`), los symlinks de /boot (`vmlinuz`, `vmlinuz.old`, `initrd.img`,
+  `initrd.img.old`) y el fallback `BOOTX64.EFI`/`systemd-bootx64.efi`; queda una
   sola entrada Linux que usa `refind_linux.conf` (quiet + splash).
 - Sobrevive a actualizaciones de kernel: rEFInd sigue autodetectando nuevos kernels
   en `/boot`; la copia del ESP queda oculta igual (mismo nombre de archivo).
+
+## Advertencia: refind-install borra este fix
+
+Al re-ejecutar `refind-install` (o reinstalar el paquete refind) se regenera
+`refind.conf` y la línea `dont_scan_files` vuelve a su valor por defecto
+(`dont_scan_files BOOTX64.EFI`) → reaparecen 3 entradas Linux. Volver a aplicar
+la línea de arriba y reiniciar.
 
 ## Restaurar
 
