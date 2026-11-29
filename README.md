@@ -16,3 +16,5 @@ Registro de configuraciones y setups del sistema (Pop!_OS 26.04, COSMIC). Cada s
 | Setup | Carpeta | Fecha |
 |---|---|---|
 | Audio: ALC897 dual-output (parlantes traseros + frontal independientes) | `audio-alc897-dual/` | 2026-11-25 |
+| rEFInd: dual boot Windows/Pop!_OS + fix entrada duplicada | `boot-refind/` | 2026-11-27 |
+| Capturas COSMIC rotas: portal Screenshot (XDG_CURRENT_DESKTOP ausente) | `cosmic-portal-screenshot/` | 2026-11-28 |
