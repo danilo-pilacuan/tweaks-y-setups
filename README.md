@@ -40,6 +40,7 @@ Sistemas operativos actuales: `pop-os/` (Pop!_OS 26.04, COSMIC),
 | Pop!_OS | Auto-actualización de VS Code con unattended-upgrades | `pop-os/auto-update-vscode/` | 2026-11-29 |
 | Windows | Audio muerto tras BIOS update: Intel SST code 10 → pila genérica | `windows/lenovo-e590/audio-intel-sst-generic/` | 2026-11-30 |
 | Windows | Techo térmico 65 °C → 85 °C (offset TCC=35 que impone la BIOS) | `windows/lenovo-e590/tcc-offset-fix/` | 2026-11-30 |
+| Ubuntu (VPS) | Headscale con TLS en VPS Oracle (Caddy + nip.io): bug #15008 y MITM de CGNAT en 443 | `headscale-tls-vps/` | 2026-11-30 |
 
 ## Búsqueda por agentes / IA
 
