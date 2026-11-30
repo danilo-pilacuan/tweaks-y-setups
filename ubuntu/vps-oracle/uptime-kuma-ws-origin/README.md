@@ -52,6 +52,11 @@ protección desaparece — no exponer nunca este puerto público ni por Caddy.
   distinto (`-L 3101:localhost:3001`) o el navegador abre la UI equivocada.
 - Monitores iniciales: Headscale HTTP localhost:9090/health, Caddy TCP 8443,
   SSH TCP 22.
+- FLUJO REAL del wizard v2.5: /setup-database (elegir DB: SQLite = btnradio3)
+  -> migración (~1 min en micro 1 vCPU) -> /setup (admin) -> dashboard.
+- Si el wizard "no avanza" pero el servidor SÍ procesa (ver docker logs:
+  "Successfully logged in user..."), es un socket.io zombi del túnel viejo:
+  matar el puente SSH, recargar fuerte y reconectar. Verificado 2026-11-30.
 
 ## Verificación
 
