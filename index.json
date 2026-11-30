@@ -385,6 +385,37 @@
       "external": [
         "https://xyzs996.github.io/free-llm-api/"
       ]
+    },
+    {
+      "id": "ubuntu/vps-oracle/uptime-kuma-ws-origin",
+      "title": "Uptime Kuma v2: wizard de setup no avanza por tunel SSH (WS origin check)",
+      "os": "ubuntu",
+      "machine": "vps-oracle",
+      "category": "network",
+      "tags": [
+        "uptime-kuma",
+        "monitoring",
+        "websocket",
+        "ssh-tunnel",
+        "cors",
+        "origin-check",
+        "docker"
+      ],
+      "symptom": "boton Create del wizard no hace nada via tunel SSH; sin error ni logs; cero conexiones TCP en el puerto del tunel",
+      "root_cause": "kuma v2 activa UPTIME_KUMA_WS_ORIGIN_CHECK=cors-like: rechaza WebSockets cuyo Origin (localhost:3101 del tunel) no coincide con el Host (localhost:3001 del contenedor)",
+      "solution": "recrear contenedor con -e UPTIME_KUMA_WS_ORIGIN_CHECK=bypass (solo seguro si el puerto es 127.0.0.1 + tunel SSH)",
+      "risk": "medium",
+      "requires_root": false,
+      "requires_reboot": false,
+      "verified": "2026-11-30",
+      "readme": "ubuntu/vps-oracle/uptime-kuma-ws-origin/README.md",
+      "files": [],
+      "related": [
+        "ubuntu/vps-oracle/headscale-tls"
+      ],
+      "external": [
+        "https://github.com/louislam/uptime-kuma"
+      ]
     }
   ]
 }
