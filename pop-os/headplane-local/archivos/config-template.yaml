@@ -1,0 +1,12 @@
+# Plantilla de config de headplane (SIN secretos)
+# Rellenar: api_key (generada en el VPS) y cookie_secret (32 chars exactos).
+# chmod 600 al guardar. headplane la lee al arrancar.
+headscale:
+  url: https://headscale-129-80-166-145.nip.io:8443
+  api_url: https://headscale-129-80-166-145.nip.io:8443
+  api_key: <pegar hskey-api-...>
+server:
+  cookie_secure: false   # solo seguro si bind 127.0.0.1 o tailnet; con TLS real poner true
+  host: 0.0.0.0
+  port: 3000
+  cookie_secret: <32-caracteres-exactos>

@@ -290,6 +290,101 @@
       "external": [
         "https://github.com/tailscale/tailscale/issues/15008"
       ]
+    },
+    {
+      "id": "ubuntu/docker-3770s/base-setup",
+      "title": "docker-3770s: base Lubuntu server (noatime + zram 25% + hostname)",
+      "os": "ubuntu",
+      "machine": "docker-3770s",
+      "category": "performance",
+      "tags": [
+        "zram",
+        "noatime",
+        "fstab",
+        "docker-server",
+        "swap",
+        "ssd",
+        "i7-3770s"
+      ],
+      "symptom": "servidor nuevo con defaults de desktop: relatime, swapfile 512MB, hostname generico",
+      "root_cause": "defaults de Lubuntu no aptos para servidor Docker 24/7",
+      "solution": "noatime,discard en raiz + zram-tools PERCENT=25 + hostnamectl set-hostname docker-3770s",
+      "risk": "low",
+      "requires_root": true,
+      "requires_reboot": false,
+      "verified": "2026-11-30",
+      "readme": "ubuntu/docker-3770s/base-setup/README.md",
+      "files": [
+        "ubuntu/docker-3770s/base-setup/archivos/tweak-3770s.sh"
+      ],
+      "related": [],
+      "external": []
+    },
+    {
+      "id": "pop-os/headplane-local",
+      "title": "headplane local (docker) administrando el headscale del VPS por API",
+      "os": "pop-os",
+      "machine": "pop-os",
+      "category": "network",
+      "tags": [
+        "headplane",
+        "headscale",
+        "tailscale",
+        "vpn",
+        "panel",
+        "docker",
+        "vps"
+      ],
+      "symptom": "panel headplane en el VPS consume 117MB de 952MB y expone el plano de admin a internet",
+      "root_cause": "headplane solo necesita la API de headscale, no correr en el mismo host",
+      "solution": "docker run local bind 127.0.0.1:9091 con config.yaml (cookie_secure:false en HTTP local) apuntando a la API del VPS",
+      "risk": "low",
+      "requires_root": false,
+      "requires_reboot": false,
+      "verified": "2026-11-30",
+      "readme": "pop-os/headplane-local/README.md",
+      "files": [
+        "pop-os/headplane-local/archivos/config-template.yaml"
+      ],
+      "related": [
+        "ubuntu/vps-oracle/headscale-tls"
+      ],
+      "external": [
+        "https://github.com/tale/headplane"
+      ]
+    },
+    {
+      "id": "pop-os/freellmapi-fallback",
+      "title": "FreeLLMAPI: GLM-USFQ a prioridad 1 + pools google + nemotron :free en cadena",
+      "os": "pop-os",
+      "machine": "pop-os",
+      "category": "performance",
+      "tags": [
+        "freellmapi",
+        "llm",
+        "fallback",
+        "openrouter",
+        "groq",
+        "gemini",
+        "glm",
+        "quota",
+        "sqlite"
+      ],
+      "symptom": "fallback arrancaba por Gemini (rpd=20) y GLM-USFQ (124M tokens/mes sano) enterrado en prioridad 668; pools google atascados en 0 sin reset",
+      "root_cause": "prioridades de fallback_config y provider_quota_state mal calibradas en la DB sqlite del volumen",
+      "solution": "SQL en transaccion con backup previo: GLM-USFQ prio 1, pools google reset_strategy=daily, nemotron :free a prio 60-63 + profile Agents256k",
+      "risk": "medium",
+      "requires_root": false,
+      "requires_reboot": false,
+      "verified": "2026-11-30",
+      "readme": "pop-os/freellmapi-fallback/README.md",
+      "files": [
+        "pop-os/freellmapi-fallback/archivos/fllm-apply.js"
+      ],
+      "related": [],
+      "external": [
+        "https://xyzs996.github.io/free-llm-api/"
+      ]
     }
   ]
 }
