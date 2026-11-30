@@ -41,6 +41,10 @@ Sistemas operativos actuales: `pop-os/` (Pop!_OS 26.04, COSMIC),
 | Windows | Audio muerto tras BIOS update: Intel SST code 10 → pila genérica | `windows/lenovo-e590/audio-intel-sst-generic/` | 2026-11-30 |
 | Windows | Techo térmico 65 °C → 85 °C (offset TCC=35 que impone la BIOS) | `windows/lenovo-e590/tcc-offset-fix/` | 2026-11-30 |
 | Ubuntu (VPS) | Headscale con TLS en VPS Oracle (Caddy + nip.io): bug #15008 y MITM de CGNAT en 443 | `ubuntu/vps-oracle/headscale-tls/` | 2026-11-30 |
+| Ubuntu (3770S) | Base server: noatime + zram 25% + hostname docker-3770s | `ubuntu/docker-3770s/base-setup/` | 2026-11-30 |
+| Pop!_OS | headplane local: panel de headscale sin exponer el VPS | `pop-os/headplane-local/` | 2026-11-30 |
+| Pop!_OS | FreeLLMAPI: GLM-USFQ a prioridad 1, pools google, nemotron :free | `pop-os/freellmapi-fallback/` | 2026-11-30 |
+| **Plan** | **Infraestructura Oracle Cloud + red multi-máquina: arquitectura, historia y roadmap** | [`ubuntu/vps-oracle/PLAN.md`](ubuntu/vps-oracle/PLAN.md) | 2026-11-30 |
 
 ## Búsqueda por agentes / IA
 
