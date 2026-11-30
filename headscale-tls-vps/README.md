@@ -51,8 +51,19 @@ clientes tailscale ──https://headscale-129-80-166-145.nip.io:8443──▶ C
 - Clientes migrados con preauth key + `--force-reauth`:
   - Zenbook `192.168.3.23` → `https://headscale-...nip.io:8443` (100.64.0.2)
   - 3770S `192.168.3.132` (tailscaled nativo, no docker) → idem (100.64.0.1)
+  - redmi-note-17 (Android, app F-Droid) → idem (100.64.0.3, registro interactivo)
+  - pop-os → idem (100.64.0.4; salió del Tailscale oficial)
 - **Por qué 8443 y no 443**: el MITM del CGNAT solo toca el 443; el 8443 llega limpio. El 443
   queda operativo para clientes que no sufran la interceptación.
+- **Registro interactivo sin authkey** (Android): la app abre el login en el navegador y
+  headscale imprime `headscale auth register --auth-id hskey-authreq-XXXX --user USERNAME`;
+  se aprueba en el VPS con `docker exec headscale headscale auth register --auth-id ... --user dan`
+  (el SSH del VPS es público, así que esto funciona desde cualquier red).
+- **Authkey reusable de larga duración (365 días)** para el "modo viajero": URL + key guardadas
+  en el gestor de contraseñas del teléfono; el valor NO se versiona en este repo público
+  (vive en `~/my_workspace/experiments/headscale/NODES-VPS.md`). Crear con
+  `preauthkeys create --user 1 --reusable --expiration 365d`; invalidar con
+  `preauthkeys expire <key>` o `delete <key>`.
 
 ## Lecciones aprendidas
 
