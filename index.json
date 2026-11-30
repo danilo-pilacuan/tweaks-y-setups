@@ -8,7 +8,9 @@
     "os": "pop-os | windows (sistema operativo)",
     "machine": "maquina donde aplica (pop-os = desktop AMD, lenovo-e590 = ThinkPad E590)",
     "category": "audio | boot | desktop | package-management | performance | thermal | drivers",
-    "tags": ["palabras clave para busqueda"],
+    "tags": [
+      "palabras clave para busqueda"
+    ],
     "symptom": "como se manifiesta el problema (para busqueda por sintoma)",
     "root_cause": "causa raiz en una linea",
     "solution": "solucion en una linea",
@@ -17,9 +19,15 @@
     "requires_reboot": false,
     "verified": "fecha de verificacion en hardware real",
     "readme": "ruta relativa del README detallado",
-    "files": ["rutas relativas de los archivos incluidos"],
-    "related": ["ids de tweaks con la misma raiz o dependientes"],
-    "external": ["repos o URLs de referencia"]
+    "files": [
+      "rutas relativas de los archivos incluidos"
+    ],
+    "related": [
+      "ids de tweaks con la misma raiz o dependientes"
+    ],
+    "external": [
+      "repos o URLs de referencia"
+    ]
   },
   "tweaks": [
     {
@@ -28,7 +36,18 @@
       "os": "pop-os",
       "machine": "pop-os",
       "category": "audio",
-      "tags": ["pipewire", "wireplumber", "alsa", "realtek", "alc897", "retask", "hdaverb", "pro-audio", "loopback", "cosmic"],
+      "tags": [
+        "pipewire",
+        "wireplumber",
+        "alsa",
+        "realtek",
+        "alc897",
+        "retask",
+        "hdaverb",
+        "pro-audio",
+        "loopback",
+        "cosmic"
+      ],
       "symptom": "4 salidas confusas en COSMIC; todo el audio sale por el jack frontal, nada por los parlantes traseros",
       "root_cause": "el perfil por defecto no expone los dos jacks como salidas independientes",
       "solution": "perfil Pro Audio + retask del codec (pins 0x14/0x1b a DACs separados) + dos sinks virtuales con loopback y limpieza del panel",
@@ -54,7 +73,13 @@
       "os": "pop-os",
       "machine": "pop-os",
       "category": "package-management",
-      "tags": ["apt", "unattended-upgrades", "vscode", "systemd-timers", "apt-daily"],
+      "tags": [
+        "apt",
+        "unattended-upgrades",
+        "vscode",
+        "systemd-timers",
+        "apt-daily"
+      ],
       "symptom": "VS Code instalado por .deb no se actualiza solo; actualizar a mano o usar flatpak/snap no era aceptable",
       "root_cause": "unattended-upgrades por defecto no cubre el repo de Microsoft y nadie quiere auto-upgrade total",
       "solution": "whitelist estricta en Origins-Pattern para solo VS Code, apoyada en los timers apt-daily ya existentes",
@@ -76,7 +101,16 @@
       "os": "pop-os",
       "machine": "pop-os",
       "category": "boot",
-      "tags": ["refind", "efi", "dual-boot", "luks", "tpm2", "plymouth", "crypttab", "boot-order"],
+      "tags": [
+        "refind",
+        "efi",
+        "dual-boot",
+        "luks",
+        "tpm2",
+        "plymouth",
+        "crypttab",
+        "boot-order"
+      ],
       "symptom": "dos entradas Linux en el menu; la segunda arranca sin opciones del kernel (boot verboso)",
       "root_cause": "Pop instala una copia del kernel en el ESP que rEFInd detecta ademas de la de /boot",
       "solution": "refind.conf: scanfor sin auto-deteccion del ESP + entradas manuales; kernel de /boot via driver ext4_x64.efi; LUKS desbloqueado por TPM2",
@@ -95,7 +129,14 @@
       "os": "pop-os",
       "machine": "pop-os",
       "category": "desktop",
-      "tags": ["cosmic", "xdg-desktop-portal", "screenshot", "printscreen", "xdg-current-desktop", "systemd-user-environment"],
+      "tags": [
+        "cosmic",
+        "xdg-desktop-portal",
+        "screenshot",
+        "printscreen",
+        "xdg-current-desktop",
+        "systemd-user-environment"
+      ],
       "symptom": "PrintScreen no hace nada; cosmic-screenshot panica con PortalNotFound(org.freedesktop.portal.Screenshot)",
       "root_cause": "XDG_CURRENT_DESKTOP ausente en la sesion -> xdg-desktop-portal elige gtk.portal como last-resort y nunca el cosmic.portal",
       "solution": "importar XDG_CURRENT_DESKTOP=pop:cosmic al entorno de la sesion (systemctl --user import-environment / drop-in)",
@@ -104,8 +145,12 @@
       "requires_reboot": false,
       "verified": "2026-11-28",
       "readme": "pop-os/cosmic-portal-screenshot/README.md",
-      "files": ["pop-os/cosmic-portal-screenshot/archivos/10-cosmic-desktop.conf"],
-      "related": ["pop-os/cosmic-session-env"],
+      "files": [
+        "pop-os/cosmic-portal-screenshot/archivos/10-cosmic-desktop.conf"
+      ],
+      "related": [
+        "pop-os/cosmic-session-env"
+      ],
       "external": []
     },
     {
@@ -114,7 +159,15 @@
       "os": "pop-os",
       "machine": "pop-os",
       "category": "desktop",
-      "tags": ["cosmic", "greetd", "autologin", "alt-tab", "session-environment", "simpledrm", "amdgpu"],
+      "tags": [
+        "cosmic",
+        "greetd",
+        "autologin",
+        "alt-tab",
+        "session-environment",
+        "simpledrm",
+        "amdgpu"
+      ],
       "symptom": "Alt+Tab abre el selector pero al soltar Alt no cambia de ventana",
       "root_cause": "el wrapper de autologin hacia 'exec cosmic-session' saltandose /usr/bin/start-cosmic, que arma el entorno completo de la sesion",
       "solution": "que el wrapper ejecute start-cosmic (fix de raiz del entorno incompleto); pariente del fix cosmic-portal-screenshot",
@@ -123,8 +176,12 @@
       "requires_reboot": true,
       "verified": "2026-11-29",
       "readme": "pop-os/cosmic-session-env/README.md",
-      "files": ["pop-os/cosmic-session-env/archivos/cosmic-session-wait.sh"],
-      "related": ["pop-os/cosmic-portal-screenshot"],
+      "files": [
+        "pop-os/cosmic-session-env/archivos/cosmic-session-wait.sh"
+      ],
+      "related": [
+        "pop-os/cosmic-portal-screenshot"
+      ],
       "external": []
     },
     {
@@ -133,7 +190,19 @@
       "os": "windows",
       "machine": "lenovo-e590",
       "category": "drivers",
-      "tags": ["audio", "intel-sst", "oed", "code-10", "synaptics", "conexant", "pnputil", "hdaudio", "thinkpad", "e590", "bios"],
+      "tags": [
+        "audio",
+        "intel-sst",
+        "oed",
+        "code-10",
+        "synaptics",
+        "conexant",
+        "pnputil",
+        "hdaudio",
+        "thinkpad",
+        "e590",
+        "bios"
+      ],
       "symptom": "sin sonido con el driver OEM Synaptics; ironicamente funciona con el driver generico de Windows tras cada formateo",
       "root_cause": "driver Intel SST 10.23.0.4880 en code 10 (OED no arranca); el OEM depende del DSP, el generico usa HDAudio clasico",
       "solution": "pnputil /delete-driver de los paquetes Intel SST 10.2x (oem12/oem30) /uninstall /force + scan-devices; NO reinstalar el audio OEM de Lenovo",
@@ -142,9 +211,13 @@
       "requires_reboot": false,
       "verified": "2026-11-30",
       "readme": "windows/lenovo-e590/audio-intel-sst-generic/README.md",
-      "files": ["windows/lenovo-e590/audio-intel-sst-generic/archivos/fix-audio-intel-sst.ps1"],
+      "files": [
+        "windows/lenovo-e590/audio-intel-sst-generic/archivos/fix-audio-intel-sst.ps1"
+      ],
       "related": [],
-      "external": ["https://github.com/danilo-pilacuan/thinkpad-fan-control"]
+      "external": [
+        "https://github.com/danilo-pilacuan/thinkpad-fan-control"
+      ]
     },
     {
       "id": "windows/lenovo-e590/tcc-offset-fix",
@@ -152,7 +225,18 @@
       "os": "windows",
       "machine": "lenovo-e590",
       "category": "thermal",
-      "tags": ["tcc-offset", "msr-0x1a2", "throttling", "thermal", "thinkpad", "e590", "i7-8565u", "bios", "winring0", "librehardwaremonitor"],
+      "tags": [
+        "tcc-offset",
+        "msr-0x1a2",
+        "throttling",
+        "thermal",
+        "thinkpad",
+        "e590",
+        "i7-8565u",
+        "bios",
+        "winring0",
+        "librehardwaremonitor"
+      ],
       "symptom": "thermal throttling constante a temperaturas bajas (~65 C) y ~30% menos rendimiento sostenido tras flashear la BIOS",
       "root_cause": "la BIOS restaura TccActivationOffset=35 (techo TjMax-35=65C) en cada arranque y el setup de la serie E no lo expone",
       "solution": "escribir MSR 0x1A2 con offset 15 (techo 85 C) en todos los CPUs logicos via driver WinRing0, reaplicado por tarea al logon + watchdog (la BIOS lo repisa incluso sin reiniciar)",
@@ -161,11 +245,50 @@
       "requires_reboot": false,
       "verified": "2026-11-30",
       "readme": "windows/lenovo-e590/tcc-offset-fix/README.md",
-      "files": ["windows/lenovo-e590/tcc-offset-fix/archivos/fix_tcc.ps1"],
+      "files": [
+        "windows/lenovo-e590/tcc-offset-fix/archivos/fix_tcc.ps1"
+      ],
       "related": [],
       "external": [
         "https://github.com/danilo-pilacuan/thinkpad-fan-control",
         "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
+      ]
+    },
+    {
+      "id": "ubuntu/vps-oracle/headscale-tls",
+      "title": "Headscale con TLS en VPS Oracle (Caddy + nip.io): bug #15008 y MITM de CGNAT en 443",
+      "os": "ubuntu",
+      "machine": "vps-oracle (Oracle e2-micro, us-ashburn-1)",
+      "category": "vpn",
+      "tags": [
+        "tailscale",
+        "headscale",
+        "caddy",
+        "tls",
+        "lets-encrypt",
+        "nip.io",
+        "noise",
+        "derp",
+        "firewall",
+        "iptables",
+        "ufw",
+        "oracle-cloud",
+        "security-list"
+      ],
+      "symptom": "los clientes tailscale no completan el registro contra headscale propio: bucle con 'TLS forced: no port 80 dialed' y 'first record does not look like a TLS handshake'; tras una correccion, ciertos clientes siguen viendo un certificado self-signed CN=<ip-del-vps>",
+      "root_cause": "bug tailscale#15008 (cliente moderno fuerza TLS tras un dial noise fallido sobre HTTP) combinado con un MITM del CGNAT que intercepta el puerto 443 hacia la IP del VPS para algunos flujos",
+      "solution": "Caddy en el host del VPS con cert Let's Encrypt via nip.io, HTTP/1.1 obligatorio (h2 rompe el noise), headscale server_url en https; clientes usan el puerto 8443 para esquivar el MITM del 443; apertura de puertos en Security List OCI + iptables (antes del REJECT manual, ufw no basta)",
+      "risk": "bajo (rollback: apuntar clientes a http://IP:9090 y purgar caddy)",
+      "requires_root": true,
+      "requires_reboot": false,
+      "verified": true,
+      "readme": "ubuntu/vps-oracle/headscale-tls/README.md",
+      "files": [
+        "ubuntu/vps-oracle/headscale-tls/archivos/Caddyfile"
+      ],
+      "related": [],
+      "external": [
+        "https://github.com/tailscale/tailscale/issues/15008"
       ]
     }
   ]
