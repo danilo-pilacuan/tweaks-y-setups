@@ -44,6 +44,7 @@ Sistemas operativos actuales: `pop-os/` (Pop!_OS 26.04, COSMIC),
 | Ubuntu (3770S) | Base server: noatime + zram 25% + hostname docker-3770s | `ubuntu/docker-3770s/base-setup/` | 2026-11-30 |
 | Pop!_OS | headplane local: panel de headscale sin exponer el VPS | `pop-os/headplane-local/` | 2026-11-30 |
 | Pop!_OS | FreeLLMAPI: GLM-USFQ a prioridad 1, pools google, nemotron :free | `pop-os/freellmapi-fallback/` | 2026-11-30 |
+| Ubuntu (VPS) | Uptime Kuma v2: wizard muerto por túnel SSH → WS origin check bypass | `ubuntu/vps-oracle/uptime-kuma-ws-origin/` | 2026-11-30 |
 | **Plan** | **Infraestructura Oracle Cloud + red multi-máquina: arquitectura, historia y roadmap** | [`ubuntu/vps-oracle/PLAN.md`](ubuntu/vps-oracle/PLAN.md) | 2026-11-30 |
 
 ## Búsqueda por agentes / IA
