@@ -96,6 +96,12 @@ H: Handlers=sysrq kbd event16 leds
 Nota: cada equipo (Windows, este Linux) debería tener su propio canal
 P1/P2/P3 del K810; compartir canal entre máquinas provoca justo esta carrera.
 
+**OJO: la GUI (Blueman/panel del escritorio) es el origen probable del estado
+roto** — el emparejamiento inicial hecho por GUI quedó Paired: yes / Bonded: no.
+Para (re)emparejar este teclado, ir directo al script; la GUI solo sirve para
+conectar/desconectar dispositivos YA bondados o para periféricos que no sean
+teclado HID classic.
+
 ## Cómo verificar
 
 ```bash
