@@ -16,8 +16,10 @@ index.json                         registro maquina-legible de todos los tweaks
 ```
 
 Sistemas operativos actuales: `pop-os/` (Pop!_OS 26.04, COSMIC),
-`windows/` (Windows 11). Máquinas: `pop-os` (desktop AMD),
-`lenovo-e590` (ThinkPad E590, i7-8565U).
+`windows/` (Windows 11), `ubuntu/` (Lubuntu / Ubuntu server).
+Máquinas: `pop-os` (desktop AMD), `lenovo-e590` (ThinkPad E590, i7-8565U),
+`zenbook-ux3402za` (ASUS Zenbook UX3402ZA, Lubuntu), `docker-3770s`,
+`vps-oracle`.
 
 ## Convenciones
 
@@ -45,6 +47,7 @@ Sistemas operativos actuales: `pop-os/` (Pop!_OS 26.04, COSMIC),
 | Pop!_OS | headplane local: panel de headscale sin exponer el VPS | `pop-os/headplane-local/` | 2026-11-30 |
 | Pop!_OS | FreeLLMAPI: GLM-USFQ a prioridad 1, pools google, nemotron :free | `pop-os/freellmapi-fallback/` | 2026-11-30 |
 | Ubuntu (VPS) | Uptime Kuma v2: wizard muerto por túnel SSH → WS origin check bypass | `ubuntu/vps-oracle/uptime-kuma-ws-origin/` | 2026-11-30 |
+| Ubuntu (Zenbook) | Teclado BT K810 "conectado" pero no teclea: BlueZ exige bond → re-emparejar desde el host con paskey | `ubuntu/zenbook-ux3402za/bluetooth-k810-bond/` | 2026-12-01 |
 | **Plan** | **Infraestructura Oracle Cloud + red multi-máquina: arquitectura, historia y roadmap** | [`ubuntu/vps-oracle/PLAN.md`](ubuntu/vps-oracle/PLAN.md) | 2026-11-30 |
 
 ## Búsqueda por agentes / IA

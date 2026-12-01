@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "description": "Registro legible por maquina de todos los tweaks del repo. Un agente/IA puede buscar por os, machine, category, tags, sintoma o hardware. Cada entrada apunta al README de su carpeta, que tiene el detalle completo (problema, causa raiz, solucion, restauracion, verificacion).",
   "schema": {
     "id": "<os>/<maquina>/<carpeta> — clave unica",
@@ -415,6 +415,42 @@
       ],
       "external": [
         "https://github.com/louislam/uptime-kuma"
+      ]
+    },
+    {
+      "id": "ubuntu/zenbook-ux3402za/bluetooth-k810-bond",
+      "title": "K810 conecta pero no teclea: BlueZ rechaza HID sin bond",
+      "os": "ubuntu",
+      "machine": "zenbook-ux3402za (ASUS Zenbook UX3402ZA, Lubuntu 26.04)",
+      "category": "drivers",
+      "tags": [
+        "bluetooth",
+        "bluez",
+        "k810",
+        "logitech",
+        "teclado",
+        "teclado-bt",
+        "hid",
+        "hidp",
+        "bonded",
+        "pairing",
+        "bluetoothctl",
+        "paskey"
+      ],
+      "symptom": "el teclado bluetooth figura como conectado pero nada de lo que se teclea llega; bluetoothd repite 'Rejected connection from !bonded device'",
+      "root_cause": "emparejamiento anterior quedó Paired: yes / Bonded: no (pairing entrante del teclado, sin bonding) y el plugin input de BlueZ exige bond para aceptar HIDP",
+      "solution": "remove + re-emparejar desde el host con agent KeyboardDisplay (paskey tecleado en el K810) en un canal que no recuerde al PC, hasta lograr Bonded: yes; luego trust + connect",
+      "risk": "low",
+      "requires_root": false,
+      "requires_reboot": false,
+      "verified": "2026-12-01",
+      "readme": "ubuntu/zenbook-ux3402za/bluetooth-k810-bond/README.md",
+      "files": [
+        "ubuntu/zenbook-ux3402za/bluetooth-k810-bond/archivos/re-pair-k810.sh"
+      ],
+      "related": [],
+      "external": [
+        "https://github.com/bluez/bluez/blob/master/profiles/input/device.c"
       ]
     }
   ]
